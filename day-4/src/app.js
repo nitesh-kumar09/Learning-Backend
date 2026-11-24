@@ -32,7 +32,7 @@ app.get("/notes", (req, res) => {
 // DELETE API - Delete a specific note
 // :index is a dynamic route parameter
 // req.params.index gets the index from the URL
-// delete removes the element from the array
+// JavaScript delete clears this slot but keeps the array length unchanged.
 app.delete("/notes/:index", (req, res) => {
   // Get index from URL
   const index = req.params.index;

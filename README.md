@@ -1,102 +1,71 @@
-# 🚀 Backend Development Journey
+﻿# Backend Learning Journey
 
-A practical learning repository documenting my journey into Backend Development.
+A practical record of my first five days learning backend development with Node.js and Express.js. This repository follows the work completed with my instructor and documents what the code currently does.
 
-I am a Frontend Developer working with modern JavaScript technologies and currently expanding my skills into Backend Development.
+## About the learner
 
-The goal of this repository is to understand backend fundamentals, build REST APIs, work with databases, implement authentication, and learn how production-ready backend applications are designed.
+I am a frontend developer expanding into backend development through small, hands-on exercises. I use JavaScript, Node.js, Express, Postman, and Git while building foundational understanding step by step.
 
----
+## Technology used
 
-## 👨‍💻 About Me
-
-- Frontend Developer
-- Interested in Full-Stack Development
-- Learning Node.js and Express.js
-- Practicing API development using Postman
-- Maintaining daily progress using Git and GitHub
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
+| Technology | Use in this repository |
 |---|---|
-| JavaScript | Programming Language |
-| Node.js | JavaScript Runtime |
-| Express.js | Backend Framework |
-| Postman | API Testing |
-| Git | Version Control |
-| GitHub | Code Hosting |
-| MongoDB | Planned Database Learning |
+| JavaScript | Language used for the server and APIs |
+| Node.js | Runtime used to run JavaScript outside a browser |
+| Express.js | Framework used to create the server and routes |
+| dotenv | Loads configured environment values from `.env` in Days 1, 3, 4, and 5 |
+| Postman | Used to send and inspect API requests (Days 3–5) |
+| Git and GitHub | Version control and repository hosting |
+| MongoDB Atlas and MongoDB Compass | Explored on Day 5; not connected to the Notes API |
 
-## 📚 Learning Progress
+## Progress
 
-| Day | Topics Covered | Status |
+| Day | Focus | Repository evidence |
 |---|---|---|
-| Day 1 | Node.js, Express.js and Server Setup | Completed |
-| Day 2 | Express Routing and GET Requests | Completed |
-| Day 3 | GET and POST APIs, Request Body, Postman | Completed |
-| Day 4 | PUT, PATCH and DELETE APIs | Upcoming |
+| [Day 1](day-1/server_creating/app.js) | Node.js, Express setup, environment port, server startup | A separate `day-1/01/app.js` also prints a cat using the `cat-me` package. |
+| [Day 2](day-2/server.js) | Two GET routes and response handling | `GET /` and `GET /about`; port 3000 is hard-coded. |
+| [Day 3](day-3/server.js) | Basic Notes API, JSON request parsing, POST and GET | Notes are held in an in-memory array. |
+| [Day 4](day-4/src/app.js) | CRUD concepts and separating app from server | POST, GET, DELETE, PATCH, and PUT routes appear in `src/app.js`. |
+| [Day 5](day-5/src/app.js) | REST concepts, status codes, database introduction | POST, GET, DELETE, and PATCH routes; the array remains the storage. |
 
-## 📂 Repository Structure
+The documented curriculum and code are not identical in every detail. Day 4's DELETE route uses `delete` (which leaves an empty slot) rather than `splice()`. Day 5 does not contain the PUT route described in the learning context. See the [journey and implementation notes](docs/learning-journey.md#repository-and-learning-notes).
+
+## Repository structure
 
 ```text
 Learning-Backend/
-│
 ├── day-1/
-│   ├── app.js
-│   └── README.md
-│
-├── day-2/
-│   ├── app.js
-│   └── README.md
-│
-├── day-3/
-│   ├── app.js
-│   ├── README.md
-│   └── API_DOCUMENTATION.md
-│
-├── projects/
-│
+│   ├── 01/                         # Small cat-me package exercise
+│   └── server_creating/            # Express server setup
+├── day-2/                          # Express GET routes
+├── day-3/                          # In-memory Notes API (POST, GET)
+├── day-4/                          # Notes API split into app.js and server.js
+├── day-5/                          # REST/status-code practice Notes API
+├── docs/
+│   ├── learning-journey.md
+│   ├── interview-questions.md
+│   ├── api-notes.md
+│   └── database-notes.md
 ├── .gitignore
 └── README.md
 ```
 
-## 🎯 Learning Objectives
+## Documentation
 
-- Understand Node.js fundamentals
-- Build servers using Express.js
-- Understand HTTP methods and status codes
-- Develop REST APIs
-- Handle request and response objects
-- Work with MongoDB
-- Implement authentication and authorization
-- Learn API validation and error handling
-- Understand backend security
-- Build practical backend projects
+- [Day 1–Day 5 learning journey](docs/learning-journey.md)
+- [Interview questions and answers](docs/interview-questions.md)
+- [API and REST notes](docs/api-notes.md)
+- [Database introduction notes](docs/database-notes.md)
 
-## 🧠 Learning Approach
+## Learning objectives
 
-My learning process focuses on:
+- Understand how Node.js and Express start a basic server.
+- Define routes and use request and response objects.
+- Receive JSON and return API responses.
+- Practice create, read, update, and delete HTTP operations.
+- Recognize common REST ideas and HTTP status codes.
+- Distinguish an explored database tool from a database integration in code.
 
-1. Understanding concepts before implementation.
-2. Writing code and testing it practically.
-3. Documenting important concepts for future reference.
-4. Testing APIs using Postman.
-5. Maintaining meaningful Git commits.
-6. Building real-world projects.
+## Next steps
 
-## 📈 Future Goals
-
-Build complete backend applications with:
-
-- RESTful API architecture
-- Database integration
-- Authentication and authorization
-- Input validation
-- Centralized error handling
-- Security best practices
-- Scalable application structure
-
----
-
-**Learning by building. Improving with every commit.** 🚀
+Continue the instructor-led sequence. The next practical milestone is to implement and understand the next taught concept before marking it complete here. The repository does not yet implement MongoDB persistence, authentication, validation, or other later topics.

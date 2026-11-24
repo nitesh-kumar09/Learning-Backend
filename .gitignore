@@ -1,0 +1,7 @@
+﻿# Dependency folders and local environment settings
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.DS_Store
