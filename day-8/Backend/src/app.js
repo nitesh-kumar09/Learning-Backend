@@ -3,10 +3,12 @@ const cors = require("cors");
 
 const app = express();
 const notesModel = require("./model/task.model.js");
+
+// Parse incoming JSON bodies and allow browser requests from the frontend origin.
 app.use(express.json());
 app.use(cors());
 
-// Notes creation api.
+// Create a note. The parsed JSON fields are available on req.body.
 
 app.post("/api/notes", async (req, res) => {
   const { title, description } = req.body;
@@ -22,7 +24,7 @@ app.post("/api/notes", async (req, res) => {
   });
 });
 
-// Fetch notes from db.
+// Read every note from MongoDB and return the array to the client.
 
 app.get("/api/notes", async (req, res) => {
   const notes = await notesModel.find();
@@ -33,8 +35,7 @@ app.get("/api/notes", async (req, res) => {
   });
 });
 
-// DELETE  /api/notes:id
-// Delete note with the id from req.params
+// The :id route parameter identifies which note should be removed.
 
 app.delete("/api/notes/:id", async (req, res) => {
   const id = req.params.id;
@@ -45,18 +46,15 @@ app.delete("/api/notes/:id", async (req, res) => {
   });
 });
 
-// PATCH : /api/notes/:id
-// update the description
-// req.body = {description}
-
+// PATCH changes only the supplied description field on the selected note.
 app.patch("/api/notes/:id", async (req, res) => {
   const id = req.params.id;
   const { description } = req.body;
 
-  const updatedNotes = await notesModel.findByIdAndUpdate(id, { description });
+  await notesModel.findByIdAndUpdate(id, { description });
 
   res.status(200).json({
-    // updatedNotes,
+    // Return a simple confirmation; the updated document is not needed by this UI.
     message: "Note updated successfully.",
   });
 });

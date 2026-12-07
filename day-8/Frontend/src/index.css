@@ -26,12 +26,36 @@ html {
     "Helvetica Neue",
     sans-serif;
 }
+
 .notes {
   display: flex;
   gap: 1rem;
   padding-block: 1rem;
   padding-inline: 3rem;
   flex-wrap: wrap;
+}
+.createNotes {
+  padding-block: 1rem;
+  padding-inline: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.title,
+.description {
+  height: 2rem;
+  border-radius: 0.5rem;
+  padding-inline: 1rem;
+  padding-block: 1rem;
+}
+button {
+  border: 0.6rem;
+  background-color: rgb(47, 47, 243);
+  color: white;
+  height: 3rem;
+  padding-block: 1rem;
+  padding-inline: 1rem;
+  cursor: pointer;
 }
 
 .note {
